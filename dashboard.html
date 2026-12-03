@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESEN-Share - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="dashboard.html" class="navbar-brand">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#4B7EC4" stroke-width="2"/>
+                <g fill="#4B7EC4">
+                    <circle cx="60" cy="70" r="8"/>
+                    <circle cx="85" cy="65" r="8"/>
+                    <circle cx="110" cy="70" r="8"/>
+                    <circle cx="135" cy="75" r="8"/>
+                    <circle cx="50" cy="100" r="8"/>
+                    <circle cx="75" cy="95" r="8"/>
+                    <circle cx="100" cy="100" r="8"/>
+                    <circle cx="125" cy="105" r="8"/>
+                    <circle cx="150" cy="110" r="8"/>
+                </g>
+            </svg>
+            ESEN-Share
+        </a>
+
+        <ul class="navbar-nav">
+            <li class="nav-item active"><a href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a href="notes.html">My Notes</a></li>
+        </ul>
+
+        <div class="navbar-right">
+            <div class="user-avatar">Y</div>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- My Dashboard Section -->
+                <div>
+                    <div class="section-header">
+                        <h2>My Dashboard</h2>
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="all" onclick="renderCourseGrid('all', 'all')">All Courses</button>
+                            <button class="tab-btn" data-tab="favorites" onclick="renderFavoriteCourses()">Favorites</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-controls">
+                        <select id="yearFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="all">All Years</option>
+                            <option value="L1">L1</option>
+                            <option value="L2">L2</option>
+                            <option value="L3">L3</option>
+                        </select>
+                        <select id="semesterFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="all">All Semesters</option>
+                            <option value="S1">S1</option>
+                            <option value="S2">S2</option>
+                        </select>
+                    </div>
+
+                    <div class="course-grid" id="courseGrid">
+                        <!-- Courses will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- My Notes Section -->
+                <div>
+                    <div class="section-header">
+                        <h2>My Notes</h2>
+                    </div>
+
+                    <div id="myNotesContainer" style="background: white; border-radius: 12px; padding: 30px; text-align: center; color: #999;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📝</div>
+                        <div style="font-size: 16px; margin-bottom: 10px;">No notes shared yet</div>
+                        <div style="font-size: 13px; color: #bbb;">Start sharing notes in your courses to see them here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Your Stats Card -->
+                <div class="stats-card">
+                    <div class="stats-header">📊 Your Stats</div>
+                    <div class="stat-item">
+                        <span class="stat-label">Courses Taken</span>
+                        <span class="stat-value" id="statCoursesTaken">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Notes Shared</span>
+                        <span class="stat-value" id="statNotesShared">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Likes Received</span>
+                        <span class="stat-value" id="statLikesReceived">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Downloads</span>
+                        <span class="stat-value" id="statDownloads">0</span>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Card -->
+                <div class="leaderboard-card">
+                    <div class="leaderboard-header">🏆 Top Contributors</div>
+                    <ul class="leaderboard-list" id="leaderboardList">
+                        <!-- Leaderboard items will be rendered here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
